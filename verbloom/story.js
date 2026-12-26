@@ -1,69 +1,105 @@
-const careers=[
- ['First role','Data analyst','Connect class projects to a reporting role.',sample.cv,sample.job],
- ['Changing careers','Customer success','Translate teaching experience into customer onboarding.','Morgan Lee\nTeacher\nLed onboarding workshops for 24 new teachers.\nCreated training materials and tracked feedback in Excel.','Customer success associate\nOnboarding, training, feedback, workshops and customer retention. Familiarity with Excel and Salesforce.'],
- ['Experienced professional','Operations manager','Show what you owned and what improved.','Sam Rao\nOperations manager\nLed inventory planning for three stores and reduced stockouts by 18%.\nManaged scheduling and weekly reports.','Operations manager\nOwn inventory planning across three stores and reduce stockouts. Scheduling, forecasting, logistics and supplier management.'],
- ['Team leadership','Engineering director','Make your leadership visible alongside your technical work.','Robin Kaur\nEngineering director\nManaged six platform teams. Led reliability reviews and capacity planning. Reduced deployment time by 24%.','Engineering director\nPlatform reliability, deployment automation, capacity planning, hiring, mentoring, budgeting and technical strategy.']
-]
-let card=0,stageIndex=-1,lastY=-1
-const panels=[...document.querySelectorAll('.paper')], steps=[...document.querySelectorAll('[data-step]')]
-function step(i){
- if(stageIndex===i)return
- stageIndex=i
- panels.forEach((p,j)=>{p.hidden=j!==i;steps[j].setAttribute('aria-pressed',String(i===j))})
- document.querySelector('.track i').style.transform='scaleX('+((i+1)/3)+')'
+'use strict'
+function setFocus(){
+ const item=chosenFocus()
+ $('jobBox').hidden=!!item
+ $('promptCard').hidden=!item
+ $('focusQuestion').textContent=item?item.question:''
+ if(!reading)note()
+ count()
 }
-const moving=()=>$('motion').getAttribute('aria-label')==='Pause animation'
-function scrollView(){
- if(lastY===scrollY||document.body.classList.contains('results'))return
- lastY=scrollY
- const box=$('journey').getBoundingClientRect(), pin=document.querySelector('.stick')
- const proportion=Math.max(0,Math.min(1,(pin.offsetTop===0?-box.top:innerHeight*.06-box.top)/Math.max(1,box.height-pin.offsetHeight)))
- if(moving()){
-  if(box.height-pin.offsetHeight>80)step(Math.min(2,Math.floor(proportion*3)))
-  const progress=Math.min(1,scrollY/Math.max($('stage').clientHeight,300))
-  document.querySelector('.art').style.transform='translateY('+(progress*44)+'px) rotate('+(progress*13)+'deg)'
-  document.querySelector('.pitch i').style.translate=(progress*-8)+'% 0'
- }
+function chooseTrack(n,focusIndex){
+ trackIndex=n
+ document.querySelectorAll('[data-track]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ const select=$('focusArea')
+ select.replaceChildren()
+ catalog.forEach((t,i)=>{if(t.track===tracks[n])select.add(new Option(t.title,i))})
+ select.add(new Option('Paste my own requirements','-1'))
+ if(focusIndex!==undefined)select.value=String(focusIndex)
+ setFocus()
 }
-step(0)
-addEventListener('scroll',scrollView,{passive:true})
-steps.forEach((el,i)=>el.onclick=()=>{step(i);if(moving()){const box=$('journey').getBoundingClientRect();const pin=document.querySelector('.stick');const d=box.height-pin.offsetHeight;if(d>80)window.scrollTo({top:scrollY+box.top-innerHeight*.06+d*(i+.5)/3,behavior:'instant'})}})
-document.querySelectorAll('[data-goto]').forEach(el=>el.onclick=()=>{
- if(document.body.classList.contains('results'))back()
- $(el.dataset.goto).scrollIntoView({behavior:moving()?'smooth':'instant',block:el.dataset.goto==='match'?'center':'start'})
+document.querySelectorAll('[data-track]').forEach((b,i)=>b.onclick=()=>{if(i!==trackIndex)chooseTrack(i)})
+$('focusArea').onchange=setFocus
+$('customize').onclick=()=>{$('focusArea').value='-1';setFocus();$('job').focus()}
+chooseTrack(0)
+let active=0
+catalog.forEach(({track,title},i)=>$('browse').add(new Option(track+'  /  '+title,i)))
+function slide(n){
+ const direction=Math.sign(n-active)||1
+ active=(n+catalog.length)%catalog.length
+ const item=catalog[active]
+ $('browse').value=String(active)
+ $('counter').textContent=(active+1)+' / '+catalog.length
+ $('before').textContent=item.before
+ $('after').textContent=item.after
+ if(!paused)$('story').animate([{transform:'translateX('+(direction*52)+'px)',opacity:.4},{transform:'translateX(0)',opacity:1}],{duration:350,easing:'ease-out'})
+}
+$('prev').onclick=()=>slide(active-1)
+$('next').onclick=()=>slide(active+1)
+$('browse').onchange=()=>slide(Number($('browse').value))
+$('caseReport').onclick=()=>preview(active)
+const tray=document.querySelector('.carousel')
+let drag=null
+tray.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slide(active+(e.key==='ArrowRight'?1:-1))}
+}
+tray.onpointerdown=e=>{
+ if(e.target.closest('select,button')||e.button!==0)return
+ drag=[e.clientX,e.clientY]
+ tray.setPointerCapture(e.pointerId)
+}
+tray.onpointerup=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)slide(active+(dx<0?1:-1))
+ drag=null
+}
+tray.onpointercancel=()=>drag=null
+function setPlan(yearly){
+ $('monthly').setAttribute('aria-pressed',String(!yearly))
+ $('yearly').setAttribute('aria-pressed',String(yearly))
+ $('number').textContent=yearly?'899':'99'
+ $('period').textContent=yearly?'/ year':'/ month'
+ $('priceNote').textContent=(yearly?'Proposed annual plan.':'Proposed monthly plan.')+' Sign-ups and payments are closed.'
+}
+$('monthly').onclick=()=>setPlan(false)
+$('yearly').onclick=()=>setPlan(true)
+function closeMenu(){
+ $('menuButton').setAttribute('aria-expanded','false')
+ $('menu').classList.remove('open')
+}
+$('menuButton').onclick=()=>$('menuButton').setAttribute('aria-expanded',String($('menu').classList.toggle('open')))
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()})
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
+ if(current)back()
+ closeMenu()
+ $(b.dataset.goto).scrollIntoView({behavior:paused?'instant':'smooth',block:'start'})
 })
-const rail=$('rail'),tray=rail.parentElement
-let destination=0
-careers.forEach(([tag,title,summary,cv,job],i)=>{
- const r=compare(cv,job)
- const slide=document.createElement('article')
- slide.innerHTML='<div class="spec"><div class="over">'+tag+'</div><h3>'+title+'</h3><p>'+summary+'</p><button class="caseBtn">View sample report <svg class="i"><use href="#open"/></svg></button></div><div class="caseScore"><strong>'+r.score+'%</strong><span>Keyword coverage</span></div>'
- slide.querySelector('button').onclick=()=>{
-   if(reading)return
-   destination=scrollY
-   selected=i
-   display(r,true)
- }
- rail.appendChild(slide)
-})
-function go(n){
- card=(n+careers.length)%careers.length
- rail.style.transform='translate3d('+(-100*card)+'%,0,0)'
- Array.from(rail.children).forEach((el,i)=>{el.inert=card!==i})
- $('counter').textContent=(card+1)+' / '+careers.length
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function setMotion(){
+ document.body.classList.toggle('paused',paused)
+ const action=paused?'Play animation':'Pause animation'
+ $('motion').ariaLabel=action
+ $('motion').title=action
+ $('motion').querySelector('use').setAttribute('href',paused?'#play':'#pause')
 }
-$('prev').onclick=()=>go(card-1)
-$('next').onclick=()=>go(card+1)
-tray.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(card+(e.key==='ArrowRight'?1:-1))}}
-let startX,startY
-tray.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true})
-tray.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(card-Math.sign(dx))},{passive:true})
-go(0)
-const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('entered')})},{threshold:.05})
-document.querySelectorAll('#examples,#faq').forEach(e=>obs.observe(e))
-function mode(){
- document.documentElement.classList.toggle('nomotion',!moving())
- if(!moving())document.querySelector('.art').style.transform=''
+$('motion').onclick=()=>{paused=!paused;setMotion()}
+for(let i=1;i<=60;i++){
+ const point=document.createElement('i')
+ point.style.cssText='left:'+(i*47.63%100)+'%;top:'+(i*69.28%68)+'%;animation-delay:-'+(i*.39)+'s'
+ $('stars').append(point)
 }
-mode()
-new MutationObserver(mode).observe($('motion'),{attributeFilter:['aria-label']})
+setMotion()
+slide(0)
+
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   observer.unobserve(entry.target)
+   if(!paused)entry.target.animate([{opacity:.4,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0)'}],{duration:540,easing:'cubic-bezier(.2,.7,.25,1)'})
+  }
+ },{threshold:.08})
+ document.querySelectorAll('.steps article,.carousel,.plans article,#faq,.last h2').forEach(el=>observer.observe(el))
+}

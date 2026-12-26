@@ -1,16 +1,22 @@
-# Verbloom
+# Draftwing
 
-A personal portfolio project for comparing a resume against a job description. Made by Akshith Naik Maloth.
+[Open the student resume checker](https://verbloom-one.vercel.app/) · A personal portfolio project by Akshith Naik Maloth
 
-## Run the demo
+Select College, Scholarship or Internship. Choose one of 36 practice checklists or paste an actual application prompt. Paste a draft or upload a document, review the extracted text and open the report. View sample uses a fictional project and preserves existing input.
 
-[Open the demo](https://verbloom-one.vercel.app) or build locally in the verbloom directory with Node.js 22.13+ or 24. Run `npm install --ignore-scripts --omit=optional`, then `npm run build`. Serve the site directory, for example with `python -m http.server 8080 --bind 127.0.0.1 --directory site`, and open http://127.0.0.1:8080/. Choose Sample report to try the coach without supplying personal information.
+## What the report measures
 
-## Design
+- A practice checklist matches six topics. Each topic counts once if any of its listed wordings is present. Click a topic to see the alternatives and matching text.
+- Custom prompts compare distinct, case-insensitive terms and ignore common filler and standalone numbers. A match is a wording signal only. The app cannot predict admissions, scholarship awards, hiring or an employer’s screening score.
+- The 36 focus areas, writing prompts and before/after examples in catalog.js are original practice material. They do not represent institutional requirements. Never use sample statistics as your own.
+- The guided coach relies on rules and templates. A browser with an already installed language model may offer opt-in local AI. Check all edits and replace placeholders with verified details.
+- Review happens in the browser. The app does not store resumes or account data. Downloads remain on the device. PDF import needs a readable text layer and file layouts can affect extraction.
+- The Plus plan and monthly/yearly switch are an interface concept. There is no sign-up, payment processing, subscription or waitlist.
 
-- The checker extracts text from supported documents in the browser. Review the extracted text before using it, especially for multi-column files. Scanned pages need separate OCR.
-- Keyword coverage counts distinct job terms found in the resume after filtering common words. Synonyms can be missed. This is a transparent heuristic, not a hiring prediction.
-- The coach provides guided edits, interview practice and a cover letter outline. Where supported, it can use an already available on-device language model with explicit opt-in.
-- No sign-up, paid checkout, resume database or external AI key is required. All examples are fictional. Never commit personal documents, credentials or API keys here.
+## Build and test
 
-The build copies the pinned PDF.js package and its Apache 2.0 license to site/vendor. The site is static. Deploy the site directory without a server runtime. No real resumes, uploaded documents or chat history are included in this project.
+Use Node 22.13+ on Linux. Run `npm install`, `npm test`, then `npm run build`. To run the optional headless Chromium smoke tests after building, run `npm run test:browser`. The tests use loopback and fictional text. For a local preview run `python3 -m http.server 8080 --bind 127.0.0.1 --directory site`.
+
+Deploy only the contents of `site/` to a static host. Serve .mjs files as JavaScript. PDF.js and the font files are served locally with their licenses under vendor. The build converts the original PNG artwork into WebP. The historical folder name and demo URL are retained for existing links.
+
+Keep private documents, credentials, user data and payment information out of this public repository.

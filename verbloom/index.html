@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#005367">
-<title>Verbloom — Resume match checker</title>
+<meta name="theme-color" content="#030815">
+<title>Draftwing — Student Resume Checker</title>
+<meta name="description" content="Review your student resume for college, scholarships and internships. Explore 36 sample edits and practise interview questions in your browser.">
+<link rel="icon" type="image/svg+xml" href="wing.svg">
+<link rel="preload" href="flight.webp" as="image">
+<link rel="preload" href="sans.woff2" as="font" crossorigin>
+<link rel="preload" href="italic.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,74 +29,93 @@
 <symbol id="gauge" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0ZM12 14l4-6"/><circle cx="12" cy="14" r="1.4"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15 15 6 6"/></symbol>
 <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></symbol>
-</svg>
+<symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM5 11v6q7 5 14 0v-6m3-2v8"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></symbol>
+<symbol id="menuIcon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M6 17a5 5 0 0 1-.4-10 7 7 0 0 1 13.1 1A5 5 0 0 1 19 18M12 11v11m-4-7 4-4 4 4"/></symbol></svg>
 
 <div id="stage">
-<div class="pitch" aria-hidden="true"><i></i><b></b></div>
-<header>
-<a class="brand" href="#" aria-label="Verbloom home" id="home"><svg class="badge" aria-hidden="true" viewBox="0 0 48 38"><path d="M1 18 9 10l10 10L38 1l8 8-27 27Z" fill="currentColor"/><path d="m1 30 5-5 8 8-5 5Z" fill="#ff762a"/></svg>Verbloom</a>
-<nav><button class="storyLink" data-goto="journey">How it works</button><button class="storyLink" data-goto="examples">Examples</button><button class="storyLink" data-goto="faq">FAQ</button><button data-info="privacy" class="navPrivacy">Privacy</button><button class="outlined" id="example">Sample report <svg class="i"><use href="#open"/></svg></button>
-<button id="motion" title="Pause animation" aria-label="Pause animation"><svg class="i"><use href="#pause"/></svg></button></nav>
+<div class="scene" aria-hidden="true"><div class="sky"></div><div id="stars"></div></div>
+<header class="wrap">
+<a class="brand" href="#stage" aria-label="Draftwing home" id="home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" fill="none"><path d="M1 12 41 1 13 18z" fill="#FFAD67"/><path d="M13 18 41 1 14.5 29z" fill="#CF5722"/><path d="M17 21 41 1 27 35z" fill="#FF813E"/><path d="m3 24 6-3M7 30l4-5" stroke="#FF914E" stroke-width="2.6" stroke-linecap="round"/></svg>Draftwing</a>
+<nav aria-label="Main" id="menu"><button data-goto="journey">How it works</button><button data-goto="examples">Examples</button><button data-goto="pricing">Plans</button><button data-goto="faq">FAQ</button></nav>
+<button class="navStart" data-goto="desk">Try for free <svg class="i" aria-hidden="true"><use href="#open"/></svg></button>
+<button id="menuButton" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><svg class="i" aria-hidden="true"><use href="#menuIcon"/></svg></button>
 </header>
-<div class="hero">
-<div class="copy"><h1>Show your edge<span>.</span></h1>
-<p>Check your resume against a job description.<br>Find missing keywords and practice your interview.</p></div>
-<div class="art" aria-hidden="true"><div class="shadow"></div><div id="bob"><img src="check.webp" alt="" draggable="false"></div></div>
+<div class="hero wrap">
+<div class="intro">
+<div class="over"><i></i>Student resume checker</div>
+<h1>Your resume,<br>ready for <em>takeoff.<svg viewBox="0 0 270 26" aria-hidden="true"><path d="M3 22Q107 0 266 7Q107 9 3 25Z" fill="currentColor"/></svg></em></h1>
+<p>Turn your projects, clubs and coursework into a stronger resume for college, scholarships and internships.</p>
+<div class="heroActions"><button class="primary" data-goto="desk">Check my resume <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="ghost" id="example"><svg class="i" aria-hidden="true"><use href="#doc"/></svg> View sample</button></div>
 </div>
 </div>
-<main id="top"><section id="checker">
+<div class="flightBar wrap"><button class="scrollDown" data-goto="desk"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Scroll to explore</button><button id="motion" aria-label="Pause animation" title="Pause animation"><svg class="i" aria-hidden="true"><use href="#pause"/></svg></button></div>
+</div><main id="top"><section id="checker" aria-label="Student resume tools">
+<section id="desk" class="wrap section">
+ <div class="sectionHead"><h2>What are you applying for<em>?</em></h2><button class="link" data-info="how">How scoring works <svg class="i" aria-hidden="true"><use href="#open"/></svg></button></div>
+ <div class="paths" role="group" aria-label="Application type"><button data-track="0" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#cap"/></svg>College<i></i></button><button data-track="1" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#medal"/></svg>Scholarship<i></i></button><button data-track="2" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#bag"/></svg>Internship<i></i></button></div>
 <div class="glass">
-<form id="match" autocomplete="off" novalidate>
-<div class="cols">
+<form id="match" autocomplete="off" novalidate><div class="cols">
 <div class="field">
 <div class="label"><h2><svg class="i"><use href="#doc"/></svg>Your resume</h2><button type="button" class="link" id="switch"><svg class="i"><use href="#paste"/></svg><span>Paste text</span></button></div>
 <input id="file" type="file" accept=".pdf,.docx,.doc,.docm,.odt,.rtf,.txt,.md" hidden>
 <button type="button" id="drop">
-<span class="sheets" aria-hidden="true"><svg viewBox="0 0 105 89" width="105" height="89" fill="none">
-<g transform="rotate(-14 50 49)"><rect x="24" y="10" width="50" height="67" rx="7" fill="#ff7731"/><path d="M32 28h24m-24 9h31m-31 9h20" stroke="#ffd6bc" stroke-width="3.5"/></g>
-<g transform="rotate(9 52 48)"><rect x="34" y="7" width="51" height="68" rx="7" fill="#fff" stroke="#154853" stroke-width="2.2"/><path d="M44 22h18m-18 8h30m-30 8h30m-30 8h16" stroke="#64929a" stroke-width="3.3" stroke-linecap="round"/></g>
-<circle cx="75" cy="64" r="19" fill="#005564"/><path d="M75 73V55m-7 7 7-7 7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="dropText">Drop a file or <strong>browse</strong></span>
+<span class="sheets"><svg class="i" aria-hidden="true"><use href="#cloud"/></svg></span>
+<span class="dropText">Drop your resume or <strong>browse files</strong></span>
 <span class="meta">PDF, Word, ODT, RTF, TXT or MD · 8 MB max</span>
 </button>
-<div class="box" id="typed" hidden><textarea id="cv" aria-label="Resume text" placeholder="Paste your resume here. Include your skills, work experience and projects."></textarea><div class="under"><span id="cvCount">0 words</span><button type="button" class="link clear" id="clearCV">Clear</button></div></div>
+<div class="box" id="typed" hidden><textarea id="cv" spellcheck="false" aria-label="Resume text" placeholder="Paste your resume here. Include your coursework, projects, clubs or volunteering."></textarea><div class="under"><span id="cvCount">0 words</span><button type="button" class="link clear" id="clearCV">Clear</button></div></div>
 </div>
+
 <div class="field">
-<div class="label"><h2><label for="job"><svg class="i"><use href="#bag"/></svg>Job description</label></h2><button type="button" class="link clear" id="clearJob" hidden>Clear</button></div>
-<div class="box" id="jobBox"><textarea id="job" placeholder="Paste the job description, including skills and responsibilities…"></textarea><div class="under"><span id="jobCount">0 words</span><button type="button" class="expand" aria-label="Expand job description" title="Expand job description" id="expand"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></button></div></div>
+<div class="label"><h2><label for="focusArea" id="focusLabel"><svg class="i" aria-hidden="true"><use href="#spark"/></svg> Application focus</label></h2>
+<button class="link clear" id="clearJob" type="button" hidden>Clear</button></div>
+<select aria-label="Choose a focus or paste requirements" id="focusArea"></select>
+<div id="promptCard"><p id="focusQuestion"></p><p class="caption">Use this practice checklist or <button type="button" class="link" id="customize">paste your own prompt</button>.</p></div>
+<div class="box" id="jobBox" hidden><textarea id="job" spellcheck="false" aria-label="Application prompt" placeholder="Paste your application prompt or the requirements for this opportunity…"></textarea><div class="under"><span id="jobCount">0 words</span><button type="button" class="expand" aria-label="Expand prompt" title="Expand prompt" id="expand"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></button></div></div>
 </div>
 </div>
 <p role="status" id="msg"></p>
-<div class="actions"><button type="button" class="private" data-info="privacy"><svg class="i"><use href="#lock"/></svg> Your files stay on this device</button><button class="primary" type="submit" id="run">Check my match <svg class="i"><use href="#arrow"/></svg></button></div>
+<div class="actions"><button type="button" class="private" data-info="privacy"><svg class="i"><use href="#lock"/></svg> Your files stay on this device</button><button class="primary" type="submit" id="run">Get my report <svg class="i"><use href="#arrow"/></svg></button></div>
 </form>
 </div>
-<div class="benefits"><span><svg class="i"><use href="#gauge"/></svg>Match score</span><span><svg class="i"><use href="#search"/></svg>Missing keywords</span><span><svg class="i"><use href="#pen"/></svg>Resume coach</span></div>
-<div class="explore"><button data-goto="journey">Scroll to see an edit <span aria-hidden="true">↓</span></button></div><div class="journey">
-<section id="journey" aria-labelledby="learnHead">
- <div class="stick">
- <div class="guide"><div class="over">01 &nbsp; / &nbsp; How it works</div><h2 id="learnHead">Show what <br>you changed<span>.</span></h2>
- <p>Scroll through a sample edit, or choose a step.</p>
- <div class="steps" aria-label="Example steps"><button data-step="0" aria-pressed="true">01 &nbsp; Read the role</button><button data-step="1">02 &nbsp; Spot the gap</button><button data-step="2">03 &nbsp; Show the result</button></div></div>
- <div class="slideFrame">
-  <div class="paper"><div class="over">The job post</div><h3>Operations manager</h3><p>Own <mark>inventory planning</mark> across three stores and reduce stockouts.</p><div class="rule"></div><span>Which part of your work proves you can do this?</span></div>
-  <div class="paper" hidden><div class="over">Before</div><h3>“Helped with stock.”</h3><p>The reader can’t tell what you owned or how much it helped.</p><div class="rule"></div><span>Missing context &nbsp;·&nbsp; Scope, method and impact</span></div>
-  <div class="paper" hidden><div class="over">After</div><h3>“Led inventory planning for three stores, reducing stockouts by 18%.”</h3><div class="rule"></div><span>Illustrative figures. Use only numbers you can verify.</span></div>
-  <div class="track"><i></i></div>
- </div>
- </div>
+
+</section><section id="journey" class="wrap section">
+<div class="over"><i></i>How it works</div><h2>Make every line <em>count.</em></h2>
+<div class="steps">
+<article><span>01</span><svg class="i" aria-hidden="true"><use href="#doc"/></svg><h3>Bring what you have</h3><p>Upload a resume or paste notes from a class, competition or volunteer project. No work experience needed.</p></article>
+<article><span>02</span><svg class="i" aria-hidden="true"><use href="#search"/></svg><h3>See what comes through</h3><p>Choose a focus or add a real prompt. Select a term in your report to see the wording behind the score.</p></article>
+<article><span>03</span><svg class="i" aria-hidden="true"><use href="#pen"/></svg><h3>Try a stronger bullet</h3><p>Ask the coach for a rewrite, fill in details you can verify and recheck your draft. Save your report as a PDF.</p></article>
+</div>
 </section>
-<section id="examples" aria-label="Career examples">
-<div class="over">02 &nbsp; / &nbsp; Career examples</div>
-<div class="rowTitle"><h2>See your next move<span>.</span></h2><div class="turn"><button id="prev" aria-label="Previous career example">←</button><span id="counter" aria-live="polite">1 / 4</span><button id="next" aria-label="Next career example">→</button></div></div>
-<div class="carousel" tabindex="0" aria-label="Swipe through sample applications or use the arrow keys"><div id="rail"></div></div>
+<section id="examples" class="wrap section" aria-label="Student examples">
+<div class="over"><i></i>36 practice examples</div>
+<div class="sectionHead"><h2>From activity to <em>evidence.</em></h2>
+<div class="controls"><button id="prev" aria-label="Previous example"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button><span id="counter"></span><button id="next" aria-label="Next example"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+<div class="carousel" tabindex="0" aria-label="Swipe or use arrow keys to browse edits">
+<div class="caseHead"><select id="browse" aria-label="Browse example by topic"></select><button id="caseReport" class="link">See the report <svg class="i" aria-hidden="true"><use href="#open"/></svg></button></div>
+<div id="story" aria-live="polite" aria-atomic="true"><div><span>Before</span><p id="before"></p></div><div><span>After</span><p id="after"></p></div></div>
+<p class="caption">Fictional examples. Use only your own work and figures you can verify.</p>
+</div></section>
+<section class="wrap section" id="pricing">
+<div class="over"><i></i>Plans</div>
+<div class="sectionHead"><h2>Start for <em>free.</em></h2><div class="controls billing" aria-label="Subscription preview"><button aria-pressed="true" id="monthly">Monthly</button><button aria-pressed="false" id="yearly">Yearly</button></div></div>
+<div class="plans">
+<article><h3>Student</h3><p class="price"><span class="currency">₹<svg viewBox="0 0 23 32" aria-hidden="true"><path d="M2 3H21M2 10H20M6 3c13 0 13 14 0 14H3l12 13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg></span>0 <span>Free</span></p><ul><li>Unlimited local resume checks</li><li>36 application examples</li><li>Guided coaching, interview practice and PDF reports</li></ul><button data-goto="desk" class="primary">Check my resume <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article><h3>Student Plus <small>Design preview</small></h3><p class="price"><b id="amount"><span class="currency">₹<svg viewBox="0 0 23 32" aria-hidden="true"><path d="M2 3H21M2 10H20M6 3c13 0 13 14 0 14H3l12 13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg></span><span id="number">99</span></b> <span id="period">/ month</span></p><ul><li>Everything in Student</li><li>Compare multiple resume versions</li><li>Save a separate application workspace for each goal</li></ul><p class="notice" id="priceNote" aria-live="polite">Proposed monthly plan. Sign-ups and payments are closed.</p></article></div>
 </section>
-<section id="faq">
-<div class="over">03 &nbsp; / &nbsp; Good to know</div><h2>Before you apply<span>.</span></h2>
-<details><summary>Will employers see my resume?</summary><p>No. The checker processes the file directly in this browser. It doesn’t send applications or upload documents.</p></details>
-<details><summary>Is the match score a prediction?</summary><p>No. It measures the share of distinct job terms found in your resume after removing common words. Hiring decisions depend on much more than matching words.</p></details>
-<details><summary>What if I’m changing careers?</summary><p>Look for tasks you’ve already done under a different title. For example, a teacher who trained new hires can describe that work when applying for an onboarding role.</p></details>
-<details><summary>What files can I use?</summary><p>Upload a text-based PDF, DOCX, DOC, DOCM, ODT, RTF, TXT or Markdown file up to 8 MB. Check the extracted text. For scans or complex layouts, paste the text instead.</p></details>
-</section></div></section><section id="report" hidden>
+<section id="faq" class="wrap section"><h2>Quick <em>answers.</em></h2>
+<div>
+<details><summary>Can I start without a formal resume?</summary><p>Yes. Choose Paste text and describe one project, club or responsibility. Include what you personally did and who used the result.</p></details>
+<details><summary>Does the score predict admission?</summary><p>No. Each focus has six practice topics. A topic counts if one of its listed terms appears in your text. A custom prompt checks distinct keywords instead. A reader may see strengths the checker misses.</p></details>
+<details><summary>Can I check a specific scholarship?</summary><p>Choose Scholarship, then paste the award’s actual requirements. Check eligibility and deadlines directly with the provider. The built-in lists are writing exercises.</p></details>
+<details><summary>Which files can I upload?</summary><p>Text-based PDF (up to 15 pages), DOCX, DOC, DOCM, ODT, RTF, TXT and Markdown files up to 8 MB. Review the extracted text. For a scan, paste the text directly.</p></details>
+<details><summary>Where does my resume go?</summary><p>Your text stays in this browser. Nothing is uploaded for review or sent to a college. Start fresh clears your draft. Downloads stay on your device.</p></details>
+</div></section>
+<div class="last"><h2>Ready to <em>take flight?</em></h2><button class="primary" data-goto="desk">Check my resume <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</section><section id="report" hidden>
 <div class="reportHead"><button class="link" id="back"><svg class="i"><use href="#arrow"/></svg> <span>Edit inputs</span></button><div><button class="link" id="download"><svg class="i"><use href="#downloadIcon"/></svg>Download report</button><button id="print" class="outlined">Save PDF</button></div></div>
 <div class="glass reportCard">
 <div class="summary"><div class="ring"><span id="score"></span></div><div><div id="kind"></div><h1 id="reportTitle" tabindex="-1">Your match report</h1><p id="explain"></p><button data-info="how" class="link">How is this calculated?</button><button id="coachJump">Ask the coach <span aria-hidden="true">↓</span></button></div></div>
@@ -100,9 +124,9 @@
 <label id="modelChoice" hidden><input type="checkbox" id="useModel"> Use this browser’s on-device AI</label>
 <div id="messages" role="log" aria-live="polite"></div><small id="thinking" hidden>Preparing feedback…</small>
 <div id="suggest"></div>
-<form id="coachForm" autocomplete="off"><input id="query" maxlength="1800" aria-label="Ask your resume coach" placeholder="Ask about a gap, a bullet or an interview…"><button id="ask" type="submit" aria-label="Send message"><svg class="i"><use href="#arrow"/></svg></button></form>
+<form id="coachForm" autocomplete="off"><input id="query" autocomplete="off" spellcheck="false" maxlength="1800" aria-label="Ask your resume coach" placeholder="Ask about a gap, a bullet or an interview…"><button id="ask" type="submit" aria-label="Send message"><svg class="i"><use href="#arrow"/></svg></button></form>
 </section><div class="reportBody">
-<div><h2>Missing keywords</h2><p>Select a keyword to see where it appears in the job description.</p><div class="tags" id="missing"></div><h2>Matched keywords</h2><div class="tags" id="found"></div><div id="context" hidden aria-live="polite"><small>From the job description</small><p id="excerpt"></p></div></div>
+<div><h2><span id="gapTitle">Missing keywords</span></h2><p><span id="tagHint"></span></p><div class="tags" id="missing"></div><h2><span id="hitTitle">Matched keywords</span></h2><div class="tags" id="found"></div><div id="context" hidden aria-live="polite"><small><span id="sourceLabel">From the prompt</span></small><p id="excerpt"></p></div></div>
 <div><h2><svg class="i"><use href="#spark"/></svg> Suggested edits</h2><ol id="tips"></ol></div>
 </div>
 <div class="coaching"><h2>Improve a bullet</h2><p id="line"></p><div id="revision"></div><small>Draft only. Replace brackets with verified details before using it.</small></div>
@@ -110,12 +134,21 @@
 </div>
 </section>
 </main>
-<footer><span class="by">By Akshith Naik Maloth</span><div><button data-info="how">How it works</button><button data-info="privacy">Privacy</button></div></footer>
-<dialog id="info" aria-labelledby="dialogTitle"><div class="label"><h2 id="dialogTitle"></h2><button id="closeInfo" aria-label="Close"><svg class="i"><use href="#close"/></svg></button></div>
-<div id="how" hidden><h3>1. Add the two documents</h3><p>Upload a text-based PDF, Word document (DOCX, DOC or DOCM), ODT, RTF, TXT or Markdown file up to 8 MB, or paste your resume. Verify the preview, especially for older or multi-column documents. Add the job description for one role.</p><h3>2. Check keyword coverage</h3><p>Each distinct job term counts once. Click any term in the report to see it in context. We ignore case, common filler words and standalone numbers. The percentage is the share of those terms also found in your resume, rounded to the nearest whole number.</p><h3>3. Review your edits</h3><p>Check for synonyms and terms that don’t apply. This is a wording comparison. It can’t judge skill level, predict interviews or reproduce an employer’s hiring system.</p></div>
-<div id="privacy" hidden><p>Verbloom reads your documents in this browser. Nothing is sent to a server for analysis or saved in a database. Guided coaching uses local rules and templates. Where available, you can turn on your browser’s existing on-device AI. Verify its suggestions. Chat clears when you exit the report.</p><p>Use Start fresh or clear both fields to remove your input. Reports you download or print remain on your device.</p><p>PDF import uses PDF.js 5.6.205. <a id="license" href="vendor/LICENSE" download="PDFjs-LICENSE.txt">Apache 2.0 license</a></p></div>
-<div id="expanded" hidden><textarea autocomplete="off" id="fullJob" aria-label="Full job description" placeholder="Paste the job description here…"></textarea><button class="primary" id="done">Done</button></div>
+<footer>
+<div class="wrap foot">
+<div class="author">
+<a class="creator" href="https://github.com/akshithnaikmaloth-crypto" target="_blank" rel="noopener noreferrer"><span>AM</span>Akshith Naik Maloth</a>
+<p>I built Draftwing to help students write about what they’ve done, even before their first job.</p>
+<div class="socials"><a aria-label="Akshith on GitHub" href="https://github.com/akshithnaikmaloth-crypto" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.5 21.4c.55.1.75-.23.75-.52v-2c-3 .66-3.65-1.3-3.65-1.3-.5-1.26-1.23-1.6-1.23-1.6-1-.67.08-.67.08-.67 1.1.07 1.7 1.13 1.7 1.13 1 1.68 2.6 1.2 3.18.91.1-.7.4-1.2.71-1.48-2.43-.27-5-1.21-5-5.43 0-1.2.42-2.18 1.13-2.95-.1-.27-.5-1.4.11-2.9 0 0 .93-.3 3.03 1.12a10.7 10.7 0 0 1 5.52 0c2.1-1.42 3.03-1.12 3.03-1.12.61 1.5.21 2.63.1 2.9.71.77 1.13 1.75 1.13 2.95 0 4.23-2.56 5.15-5 5.42.4.34.75 1 .75 2.03v2.99c0 .29.2.63.75.52A11 11 0 0 0 12 1Z"/></svg></a>
+<a aria-label="Project source" href="https://github.com/akshithnaikmaloth-crypto/Akshith.github.io/tree/main/verbloom" rel="noopener noreferrer" target="_blank"><svg class="i" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a></div>
+</div>
+<div><h3>Sections</h3><button data-goto="journey">How it works</button><button data-goto="examples">Examples</button><button data-goto="pricing">Plans</button></div>
+<div><h3>Resources</h3><button data-goto="desk">Resume checker</button><button data-goto="faq">FAQ</button><button data-info="privacy">Privacy</button></div>
+</div></footer><dialog id="info" aria-labelledby="dialogTitle"><div class="label"><h2 id="dialogTitle"></h2><button id="closeInfo" aria-label="Close"><svg class="i"><use href="#close"/></svg></button></div>
+<div id="how" hidden><h3>Choose your goal</h3><p>Compare one resume with a practice checklist for a college, scholarship or internship. You can also paste a real prompt.</p><h3>Read your coverage</h3><p>Each practice checklist has six topics. One exact term or listed alternative is enough to count a topic. Tap a topic to see the terms and any matching line.</p><p>For your own prompt, the score is the share of distinct keywords found in your resume, rounded to a whole percentage. The checker ignores case, common fillers and standalone numbers.</p><h3>Keep your evidence honest</h3><p>These are writing exercises. No score predicts admission, scholarships or hiring. A low score may reflect different wording. Skip irrelevant terms and never add experience you don’t have.</p></div>
+<div id="privacy" hidden><p>Draftwing reads your documents in this browser. Nothing is sent to a server for analysis or saved in a database. Guided coaching uses local rules and templates. Where available, you can turn on your browser’s existing on-device AI. Verify its suggestions. Chat clears when you exit the report.</p><p>Use Start fresh or clear both fields to remove your input. Reports you download or print remain on your device.</p><p>PDF import uses PDF.js 5.6.205. <a id="license" href="vendor/LICENSE" download="PDFjs-LICENSE.txt">Apache 2.0 license</a></p></div>
+<div id="expanded" hidden><textarea autocomplete="off" id="fullJob" aria-label="Full application prompt" placeholder="Paste a prompt or requirements here…"></textarea><button class="primary" id="done">Done</button></div>
 </dialog>
-<script src="readers.js"></script><script src="engine.js"></script><script src="app.js"></script><script src="motion.js"></script><script src="story.js"></script>
+<script src="readers.js"></script><script src="engine.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="story.js"></script>
 <script src="coach.js"></script>
 </body></html>

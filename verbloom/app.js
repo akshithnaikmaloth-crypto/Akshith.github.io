@@ -1,10 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id)
-let selected=0
-const sample={
- cv:'Maya Chen\nJunior Data Analyst\n\nExperience\n• Responsible for creating weekly dashboards in Tableau.\n• Cleaned 8,000 records using Python and SQL.\n• Presented sales trends to three store managers.\n\nSkills\nExcel, visualization, reporting',
- job:'Junior Data Analyst\nRequired skills: SQL, Python, Tableau, Excel, data visualization and reporting.\nExperience with dashboards, forecasting, statistics and stakeholder communication.'
-}
+let destination=0,trackIndex=0
 let current=null,example=false,token=0,reading=false
 function note(text='',error=false){
  $('msg').classList.toggle('error',error)
@@ -20,7 +16,7 @@ function count(){
   const n=($(id).value.match(/\S+/g)||[]).length
   $(id+'Count').textContent=n+(n===1?' word':' words')
  }
- $('clearJob').hidden=!$('job').value
+ $('clearJob').hidden=$('jobBox').hidden||!$('job').value
 }
 function editing(active,focus=false){
  $('typed').hidden=!active
@@ -42,7 +38,7 @@ $('clearCV').onclick=()=>{$('cv').value='';$('cv').oninput();editing(false,true)
 const info=$('info')
 function openInfo(id){
  for(let s of ['how','privacy','expanded'])$(s).hidden=s!==id
- $('dialogTitle').textContent=({how:'How it works',privacy:'Private by design',expanded:'Job description'})[id]
+ $('dialogTitle').textContent=({how:'How it works',privacy:'Private by design',expanded:'Application prompt'})[id]
  info.showModal()
  if(id==='expanded')$('fullJob').focus()
 }
@@ -55,7 +51,13 @@ info.onclose=()=>{$('fullJob').value=''}
 function highlight(word,el){
  document.querySelectorAll('.tags button').forEach(b=>b.removeAttribute('aria-pressed'))
  el.setAttribute('aria-pressed','true')
- const src=(example?careers[selected][4]:$('job').value).normalize('NFKC')
+ const src=(current.focus?current.cv:current.brief).normalize('NFKC')
+ const group=current.cues?.get(word)
+ $('sourceLabel').textContent=group?'Terms checked · '+group.map(displayTerm).join(', '):'From your prompt'
+ if(group&&current.missing.includes(word)){
+  $('excerpt').textContent='None of these terms appeared. Review your wording only if this topic fits your experience.'
+  $('context').hidden=false;$('context').scrollIntoView({block:'nearest'});return
+ }
  const token=Array.from(src.matchAll(/\.net\b|[\p{L}\d]+(?:\.[\p{L}\d]+)*(?:\+\+|#)?/giu)).find(m=>m[0].toLowerCase()===word)
  if(!token)return
  const left=src.slice(0,token.index).split('\n').pop()
@@ -75,9 +77,13 @@ function display(r,isSample){
  current=r;example=isSample;window.openCoach();document.body.classList.add('results')
  $('score').textContent=r.score+'%'
  document.querySelector('.ring').style.setProperty('--score',r.score+'%')
- $('kind').textContent=isSample?'Sample · '+careers[selected][1]:'Keyword coverage'
- $('reportTitle').textContent=isSample?'Sample match report':'Your match report'
- $('explain').textContent=r.found.length+' of '+(r.found.length+r.missing.length)+' distinct job terms appear in the resume. This measures wording, not hiring chances.'
+ const checklist=!!r.focus
+ $('kind').textContent=(isSample?'Example · ':'')+r.track+(checklist?' / '+r.topic:'')
+ $('reportTitle').textContent=checklist?'Topic coverage':'Keyword coverage'
+ $('gapTitle').textContent=checklist?'Topics to review':'Missing keywords'
+ $('hitTitle').textContent=checklist?'Topics found':'Matched keywords'
+ $('tagHint').textContent=checklist?'Select a topic to see accepted terms and any matching line.':'Select a keyword to see it in the prompt.'
+ $('explain').textContent=r.found.length+' of '+(r.found.length+r.missing.length)+(checklist?' practice topics have a matching term.':' distinct prompt terms appear in the resume.')+' This measures wording only. It cannot predict selection.'
  showTerms('found',r.found,'No exact matches yet.')
  showTerms('missing',r.missing,'All terms are present.')
  $('tips').replaceChildren(...r.tips.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))
@@ -97,33 +103,44 @@ function back(){
  for(const id of ['score','found','missing','tips','line','revision','explain'])$(id).replaceChildren()
  window.scrollTo(0,0)
 }
-$('example').onclick=()=>{destination=0;selected=0;display(compare(sample.cv,sample.job),true)}
-$('back').onclick=()=>{const pos=example?destination:0;back();window.scrollTo(0,pos)}
-$('home').onclick=e=>{e.preventDefault();back()}
+
+const chosenFocus=()=>catalog[Number($('focusArea').value)]||null
+function preview(i){
+ if(reading)return
+ const item=catalog[i]
+ destination=scrollY
+ display(evaluateResume('Student projects\n• '+item.after,item,'',item.track),true)
+}
+$('example').onclick=()=>preview(1)
+$('back').onclick=()=>{const pos=example?destination:0;const sample=example;back();if(sample)window.scrollTo(0,pos);else $('desk').scrollIntoView()}
+$('home').onclick=e=>{e.preventDefault();back();closeMenu()}
 $('revise').onclick=()=>{
  if(example&&!$('cv').value&&!$('job').value){
-  $('cv').value=careers[selected][3];$('job').value=careers[selected][4];note('Sample inputs loaded. Edit either text to see how the match changes.')
+  chooseTrack(tracks.indexOf(current.track),catalog.indexOf(current.focus))
+  $('cv').value=current.cv;note('Example loaded. Replace the sample with your own experience.')
  }
- back();editing(true,true)
+ back();editing(!!$('cv').value);$('desk').scrollIntoView()
 }
 $('startover').onclick=()=>{
- ++token;$('match').reset();$('fullJob').value='';note();back();editing(false)
+ ++token;$('match').reset();$('fullJob').value='';note();back();editing(false);chooseTrack(0);$('desk').scrollIntoView()
 }
 $('match').onsubmit=e=>{
  e.preventDefault()
  if(reading)return
- if($('cv').value.length>220000||$('job').value.length>65000){note('Trim the text to a single resume and job description.',true);return}
- if(!termList($('cv').value).length){note('Upload a text-based resume or paste your experience to start.',true);($('typed').hidden?$('drop'):$('cv')).focus();return}
- if(!termList($('job').value).length){note('Paste a job description with at least one specific skill or responsibility.',true);$('job').focus();return}
- note();display(compare($('cv').value,$('job').value),false)
+ const cv=$('cv').value.trim(),focus=chosenFocus(),prompt=focus?'':$('job').value.trim()
+ if(cv.length>220000||prompt.length>65000){note('Trim the text to one resume and one prompt.',true);return}
+ if(termList(cv).length<3){note('Add a resume or a few details about a project or activity.',true);($('typed').hidden?$('drop'):$('cv')).focus();return}
+ if(!focus&&termList(prompt).length>500){note('Choose a shorter excerpt with the most relevant requirements.',true);$('job').focus();return}
+ if(!focus&&termList(prompt).length<3){note('Add more specific requirements or choose a practice checklist above.',true);$('job').focus();return}
+ note();display(evaluateResume(cv,focus,prompt,tracks[trackIndex]),false)
 }
 $('download').onclick=()=>{
  if(!current)return
  const r=current
- const txt=['Verbloom | '+$('reportTitle').textContent,r.score+'% keyword coverage',$('explain').textContent,'Missing keywords\n'+(r.missing.map(displayTerm).join(', ')||'None'),'Matched keywords\n'+(r.found.map(displayTerm).join(', ')||'None'),'Suggested edits\n'+r.tips.map((v,i)=>(i+1)+'. '+v).join('\n'),$('line').textContent,'Draft\n'+r.draft,'Replace brackets with verified details.'].join('\n\n')
+ const txt=['Draftwing | '+$('reportTitle').textContent,r.score+'% · '+$('kind').textContent,$('explain').textContent,$('gapTitle').textContent+'\n'+(r.missing.map(displayTerm).join(', ')||'None'),$('hitTitle').textContent+'\n'+(r.found.map(displayTerm).join(', ')||'None'),'Suggested edits\n'+r.tips.map((v,i)=>(i+1)+'. '+v).join('\n'),$('line').textContent,'Draft\n'+r.draft,'Replace brackets with verified details.'].join('\n\n')
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}))
- a.download='Verbloom-'+(example?'sample-':'')+'report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ a.download='draftwing-'+(example?'sample-':'')+'report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('print').onclick=()=>window.print()
 async function pdfReader(){
