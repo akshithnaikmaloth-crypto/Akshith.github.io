@@ -1,0 +1,14 @@
+<IfModule mod_mime.c>
+ AddType text/javascript .mjs
+ AddType font/ttf .ttf
+ AddType image/webp .webp
+</IfModule>
+<IfModule mod_headers.c>
+ Header set X-Content-Type-Options "nosniff"
+ Header set Referrer-Policy "no-referrer"
+ Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+ Header set Content-Security-Policy "default-src 'self'; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'"
+ <FilesMatch "\.(html|js|css)$">
+   Header set Cache-Control "no-cache"
+ </FilesMatch>
+</IfModule>

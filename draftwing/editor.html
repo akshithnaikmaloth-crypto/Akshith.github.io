@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draftwing Studio</title>
+<style>
+@font-face{font-family:Manrope;src:url("data:font/ttf;base64,[[SANS]]")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2b3446;--muted:#b4c0d2;--orange:#ff9c60}
+body{margin:0;background:#080e19;color:#fff;font:500 14px/1.55 Manrope,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button,summary,.file{cursor:pointer}
+header,.row,.actions,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.head{justify-content:space-between}
+header{padding:17px 3vw;background:#070c16;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.04em;font-weight:800}
+.logo svg{width:35px}.logo span{color:#96a4ba;font-size:17px;font-weight:550;letter-spacing:-.03em}
+button,.file{padding:9px 14px;border:1px solid #38425a;background:#151e2f;border-radius:10px;font-weight:650;font-size:13px}
+button:hover,.file:hover{border-color:#ff9c60}.action{color:#20150d;border:1px solid #ffc99d;background:#ff9856;padding:11px 20px}
+main{display:grid;grid-template-columns:minmax(320px,360px) minmax(0,1fr);gap:28px;margin:24px 3vw}
+h1{font-size:24px;margin:0 0 10px;line-height:1.2;letter-spacing:-.045em}
+p{color:var(--muted);font-size:13px;margin:5px 0 14px}
+details{border-top:1px solid var(--line);padding:2px 0 4px}
+summary{display:flex;align-items:center;justify-content:space-between;padding:15px 0;font-weight:750;font-size:16px}
+summary:after{content:'+';color:var(--orange)}details[open] summary:after{content:'−'}
+label{display:block;font-size:13px;margin-bottom:14px;font-weight:650}
+input,textarea{width:100%;display:block;background:#111a2b;border:1px solid #323d52;border-radius:9px;padding:10px 12px;margin-top:6px;resize:vertical;font-weight:500}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+input[type="checkbox"]{width:auto;display:inline;accent-color:var(--orange);margin-right:8px}
+input[type=file]{padding:8px;font-size:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section{min-width:0}
+.preview{position:sticky;top:12px;align-self:start}
+.head{min-height:45px;margin-bottom:10px}
+.status{color:#d9e3f2;font-size:13px}
+.status:before{content:"";background:#7de2b6;display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px}
+[aria-pressed=true]{color:var(--orange);border-color:var(--orange)}
+#viewport{height:calc(100svh - 192px);min-height:420px;background:#131e2f;border-radius:15px;overflow:hidden;border:1px solid #31405c;display:flex;justify-content:center;align-items:flex-start}
+iframe{width:100%;height:100%;border:none;background:#060d18;flex:none;transform-origin:top center}
+#notice{font-size:13px;line-height:1.45;color:#ffbe8f;min-height:21px}
+#load{width:1px;height:1px;position:absolute;opacity:0}
+.file:focus-within{outline:2px solid var(--orange)}
+#clearPhoto{margin:0 0 14px}
+#large{display:none}
+body.large .preview{position:fixed;inset:0;z-index:5;background:#0b1020;padding:4px 14px 14px}
+body.large #viewport{height:calc(100svh - 74px)}
+body.large #notice{display:none}body.large{overflow:hidden}
+@media(max-width:930px){main{grid-template-columns:300px minmax(0,1fr);gap:16px}.status{display:none}}
+@media(max-width:760px){main{display:flex;flex-direction:column}header{gap:16px}header .actions button,header .file{font-size:12px;padding:9px}.actions{gap:5px}.preview{position:static;width:100%}#viewport{height:65svh}.preview .head{margin:0 0 9px}.preview .head button{padding:8px 10px}#large{display:block}header .logo{font-size:18px}}
+</style></head>
+<body>
+<header><div class="logo">[[MARK]] Draftwing <span>/ Studio</span></div>
+<div class="actions">
+<label class="file" style="margin:0">Load edits<input id="load" type="file" accept="application/json,.json"></label>
+<button id="save">Save edits</button><button id="large">Preview</button><button class="action" id="zip">Download site ↓</button></div>
+</header>
+<main><aside>
+<h1>Make it yours.</h1>
+<p>This editor runs on your device. Download your edits to keep them. Nothing goes live here.</p>
+<form id="settings" autocomplete="off">
+<details open><summary>Homepage</summary>
+<label>Short label<input name="label" required maxlength="42"></label>
+<div class="split"><label>Opening line<input name="line1" maxlength="14" required></label><label>Second line<input name="line2" maxlength="11" required></label></div>
+<label>Highlighted word<input name="accent" maxlength="10" required></label>
+<label>Introduction<textarea name="intro" rows="4" maxlength="160" required></textarea></label>
+</details>
+<details><summary>Creator profile</summary>
+<label>Public name<input name="owner" required maxlength="48"></label>
+<label>About you<textarea name="about" maxlength="210" rows="4" required></textarea></label>
+<label>Public GitHub link<input type="url" name="github" placeholder="https://github.com/…" maxlength="190"></label>
+<label>Portfolio or social link<input type="url" name="portfolio" placeholder="https://…" maxlength="190"></label>
+<label>Public profile photo<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+<button type="button" id="clearPhoto">Use initials</button>
+<p>Choose a photo meant for public use. Your picture and links are included in exported files.</p>
+</details>
+<details><summary>Plan preview</summary>
+<label><input type="checkbox" name="plans">Show plans on the homepage</label>
+<div class="split"><label>INR per month<input type="number" name="monthly" min="1" max="9999" required></label><label>INR per year<input type="number" name="yearly" min="1" max="99999" required></label></div>
+<p>Only the displayed amounts change. Billing and accounts are disabled.</p>
+</details>
+<details><summary>How to launch</summary>
+<p>Choose Download site to create the ZIP. Add a PHP/HTML website in Hostinger after you own a domain and have hosting. Extract the ZIP inside the empty public_html folder so index.html is directly inside. Keep this editor and your edits file private.</p>
+<p>For a future update load your saved edits here, check both layouts and create a new ZIP. Back up the live files before replacing them.</p>
+</details>
+</form>
+<p id="tip">Save edits creates a small JSON file. Open this editor and choose Load edits to continue later.</p>
+<button id="reset">Restore original text and settings</button>
+</aside>
+<section class="preview"><div class="head"><span class="status">Private preview</span><div class="row"><button id="wide" aria-pressed="true">Desktop</button><button id="narrow" aria-pressed="false">Phone</button><button id="expand">Full screen</button></div></div>
+<div id="viewport"><iframe title="Draftwing preview" sandbox="allow-scripts allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<p id="notice" role="status">Preview the sample report here. Changing a setting reloads this preview and clears any test input.</p>
+</section></main>
+<script id="source" type="application/json">[[SOURCES]]</script>
+<script>[[CODE]]</script></body></html>

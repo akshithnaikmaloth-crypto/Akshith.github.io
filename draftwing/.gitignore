@@ -1,0 +1,6 @@
+node_modules/
+out/
+release/vendor/*.mjs
+release/vendor/LICENSE
+Draftwing*.json
+*.log

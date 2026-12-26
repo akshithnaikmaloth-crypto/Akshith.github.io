@@ -1,0 +1,17 @@
+{
+  "name": "draftwing-student",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local resume checker and site editor for students",
+  "scripts": {
+    "test": "node run-test.cjs",
+    "build": "node run-test.cjs && node pack.cjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "pdfjs-dist": "5.6.205"
+  }
+}
