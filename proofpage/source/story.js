@@ -70,13 +70,7 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 function setMotion(){
  document.body.classList.toggle('paused',paused)
- const action=paused?'Play animation':'Pause animation'
- $('motion').ariaLabel=action
- $('motion').title=action
- $('motion').querySelector('use').setAttribute('href',paused?'#play':'#pause')
 }
-$('motion').onclick=()=>{paused=!paused;setMotion()}
-
 setMotion()
 slide(0)
 
@@ -88,5 +82,5 @@ if('IntersectionObserver' in window){
    if(!paused)entry.target.animate([{opacity:.4,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0)'}],{duration:540,easing:'cubic-bezier(.2,.7,.25,1)'})
   }
  },{threshold:.08})
- document.querySelectorAll('.steps article,.carousel,.plans article,#faq,.last h2').forEach(el=>observer.observe(el))
+ document.querySelectorAll('.steps article,.carousel,.plans article,#faq,.last h2,#builder,.checkPanel').forEach(el=>observer.observe(el))
 }

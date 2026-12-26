@@ -25,7 +25,7 @@
   ['Volunteering','Helped at a book drive.','Organized a book drive that collected ','340 books',' for two local libraries.']
  ]
  const tabs=Array.from(document.querySelectorAll('[data-film]')),art=document.querySelector('.draftArt')
- let index=0,last=0,elapsed=0,tick=0,visible=false
+ let manual=false,index=0,last=0,elapsed=0,tick=0,visible=false
  function paint(i){
   const [topic,before,prefix,focus,suffix]=edits[i],highlight=document.createElement('mark')
   highlight.textContent=focus
@@ -38,7 +38,7 @@
  }
  const frame=now=>{
   tick=0
-  if(paused||!visible||document.hidden)return
+  if(manual||paused||!visible||document.hidden)return
   elapsed+=last?Math.min(now-last,100):0;last=now
   if(elapsed>=8500)paint((index+1)%edits.length)
   tabs[index].firstChild.style.transform='scaleX('+elapsed/8500+')'
@@ -47,11 +47,11 @@
  const sync=()=>{
   if(tick)cancelAnimationFrame(tick)
   last=0
-  if(!paused&&visible&&!document.hidden)tick=requestAnimationFrame(frame)
+  if(!manual&&!paused&&visible&&!document.hidden)tick=requestAnimationFrame(frame)
  }
- tabs.forEach((btn,i)=>btn.onclick=()=>paint(i));paint(0)
+ tabs.forEach((btn,i)=>btn.onclick=()=>{manual=true;sync();paint(i);tabs[i].firstChild.style.transform='scaleX(1)'});paint(0)
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('stage'))
- $('motion').addEventListener('click',sync);document.addEventListener('visibilitychange',sync)
+ document.addEventListener('visibilitychange',sync)
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
  reduce.addEventListener('change',()=>{paused=reduce.matches;setMotion();sync()})
  const fields=['did','method','impact'].map($)
