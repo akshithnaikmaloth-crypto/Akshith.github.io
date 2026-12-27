@@ -11,6 +11,7 @@
 <link rel="preload" href="sans.ttf" as="font" crossorigin>
 <link rel="preload" href="italic.ttf" as="font" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script defer src="analytics.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -200,7 +201,7 @@
 <div><h3>Resources</h3><button data-goto="desk">Resume checker</button><button data-goto="faq">FAQ</button><button data-info="privacy">Privacy</button></div>
 </div></footer><dialog id="info" aria-labelledby="dialogTitle"><div class="label"><h2 id="dialogTitle"></h2><button id="closeInfo" aria-label="Close"><svg class="i"><use href="#close"/></svg></button></div>
 <div id="how" hidden><h3>Choose your goal</h3><p>Compare one resume with a practice checklist for a college, scholarship or internship. You can also paste a real prompt.</p><h3>Read your coverage</h3><p>Each practice checklist has six topics. One exact term or listed alternative is enough to count a topic. Tap a topic to see the terms and any matching line.</p><p>For your own prompt, the score is the share of distinct keywords found in your resume, rounded to a whole percentage. The checker ignores case, common fillers and standalone numbers.</p><h3>Keep your evidence honest</h3><p>These are writing exercises. No score predicts admission, scholarships or hiring. A low score may reflect different wording. Skip irrelevant terms and never add experience you don’t have.</p></div>
-<div id="privacy" hidden><p>Proofpage reads your documents in this browser. Nothing is sent to a server for analysis or saved in a database. Guided coaching uses local rules and templates. Where available, you can turn on your browser’s existing on-device AI. Verify its suggestions. Chat clears when you exit the report.</p><p>Use Start fresh to clear your inputs, checked drafts and planner. Clearing an input alone leaves checked drafts in this tab. Reports you download or print remain on your device.</p><p>PDF import uses PDF.js 5.6.205. <a id="license" href="vendor/LICENSE" download="PDFjs-LICENSE.txt">Apache 2.0 license</a></p></div>
+<div id="privacy" hidden><p>Proofpage reads your documents in this browser. Resume text, uploaded files, scores and coach messages stay on your device. Guided coaching uses local rules and templates. Where available, you can turn on your browser’s existing on-device AI. Verify its suggestions. Chat clears when you exit the report.</p><p>Use Start fresh to clear your inputs, checked drafts and planner. Clearing an input alone leaves checked drafts in this tab. Reports you download or print remain on your device.</p><p>Proofpage uses Vercel Web Analytics to count visits and page views. The dashboard shows traffic sources, approximate location and device type. We exclude page query strings and fragments from analytics.</p><p>PDF import uses PDF.js 5.6.205. <a id="license" href="vendor/LICENSE" download="PDFjs-LICENSE.txt">Apache 2.0 license</a></p></div>
 <div id="expanded" hidden><textarea autocomplete="off" id="fullJob" aria-label="Full application prompt" placeholder="Paste a prompt or requirements here…"></textarea><button class="primary" id="done">Done</button></div>
 </dialog>
 <dialog id="versions" aria-labelledby="draftTitle">
