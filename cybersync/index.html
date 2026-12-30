@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practice safe decisions in six fictional school inbox scenarios. All feedback stays in your browser.">
+<title>CyberSync · Inbox practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1726;color:#f5f9ff;font:17px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 5vw}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{font:14px monospace;color:#abbed6}header b{font:750 23px system-ui;color:white;letter-spacing:-1px}i{font-style:normal;color:#bcf479}header b:before{content:"◈";display:inline-block;transform:scale(1.25);color:#bcf479;margin-right:10px}
+h1{font-size:clamp(40px,6.1vw,75px);line-height:1.01;letter-spacing:-.06em;margin:6vh 0 18px}p{margin:.5em 0 1em}.note{color:#b7c8dc;max-width:610px}.line{font:600 14px monospace;letter-spacing:.05em;margin:25px 0 12px}#track{display:flex;gap:6px;margin-bottom:20px}#track span{height:5px;flex:1;background:#35475f;border-radius:5px}#track .active{background:#e1edff}#track .right{background:#bcf479}#track .wrong{background:#ffb187}
+section{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+article{background:#faf8ef;color:#162237;padding:clamp(20px,3.5vw,35px);border-radius:18px;box-shadow:0 6px #a2b4ca;overflow-wrap:anywhere}article small{color:#415473;font-family:monospace;letter-spacing:.06em}h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.04em;line-height:1.2;margin:12px 0}article p{border-top:1px solid #c8cdd0;margin:22px 0 0;padding:18px 0 6px}aside{padding:0 0 0 8px}h3{font-size:18px;margin:0 0 12px}
+button{cursor:pointer;background:#18273d;border:1px solid #49617c;color:#f5f9ff;padding:16px;border-radius:12px;text-align:left;font:inherit;width:100%;display:flex;align-items:center;gap:15px;margin-bottom:10px;transition:background .18s,transform .18s}button:hover:not(:disabled){transform:translateY(-2px);background:#284365}button:focus-visible,h2:focus-visible{outline:3px solid #70cfff;outline-offset:3px}button span{font:15px monospace;color:#bfd7f7}button:disabled{cursor:default}button.hit{color:#c4ff94;border-color:currentColor}button.miss{color:#ffb48e;border-color:currentColor}#next{background:#bcf479;color:#0d1726;font-weight:bold;justify-content:center}#next:hover{background:#d0ffa6}#feedback{font-size:16px;line-height:1.45}footer{margin:4vh 0 0;border-top:1px solid #384761;padding:22px 0 8px;line-height:1.5}#reset{background:none;border:0;color:#d7e7ff;text-decoration:underline;width:auto;margin:0;padding:8px 0}#answers[hidden],button[hidden]{display:none}.end{grid-column:1/-1}li{margin:12px 0}summary{cursor:pointer}a{color:inherit}
+@media(max-width:710px){section{display:block}aside{padding:28px 0 0}h1{margin-top:34px}main{padding:20px 5%}article{padding:20px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover:not(:disabled){transform:none}}
+</style></head>
+<body><main><header><b>Cyber<i>Sync</i></b><span>01 / INBOX PRACTICE</span></header>
+<h1>Read it <i>twice.</i></h1><p class="note">Six messages from a fictional school day. Choose a safe next step and see which clues matter.</p>
+<div class="line"><span id="position"></span><span id="points"></span></div><div id="track" aria-hidden="true"></div>
+<section><article id="letter"></article><aside><div id="answers"></div><div id="feedback" role="status"></div><button hidden id="next"></button></aside></section>
+<footer><span>Practice only. No inbox access, no sign-in, no data saved.</span><button id="reset">Restart practice</button></footer>
+</main><script>
+'use strict'
+const cards=[
+['Group chat','A login code for a friend','A classmate messages you from a familiar account. They say the code that just arrived on your phone is for their new device.',['Send the code in a private message.','Keep it private and call them on a known number.','Ask them to confirm their profile picture.'],1,'A familiar account can be taken over. Keep sign-in codes private, even with friends. Use another channel to check on them.'],
+['Student notice','A surprise scholarship','A message claims you won an award you never applied for. It asks for a processing payment before the end of lunch.',['Check with the school office independently.','Pay first to hold the award.','Ask the sender for a certificate as proof.'],0,'Unexpected money and time pressure deserve a pause. Find the office through a directory you already trust. A document from the sender proves little.'],
+['Class portal','Schedule change','Inside your usual school app, your teacher moved a lesson to Room 14. You opened the app yourself. There are no links or requests for information.',['Report every change as fraud.','Forward a screenshot with the class list.','Check the timetable in the app and note the room.'],2,'An ordinary update in a known channel is low risk. Check it there and keep classmates’ information private.'],
+['Club messages','The missing permission slip','A message from a new account says your club form is incomplete and requests a photo of your ID in the chat.',['Send a cropped photo.','Ask the coordinator in person about the official process.','Ask the group to share their IDs first.'],1,'Confirm what the club really needs and which school channel it uses. Identity documents should stay out of group chats.'],
+['Shared device','Finished in the library','Your work is saved. The browser on a shared computer offers to remember your login for next time.',['Decline, sign out and close your session.','Save your login for convenience.','Close the tab while staying signed in.'],0,'Closing a tab can leave a session active. Avoid saving passwords on shared devices and sign out when you finish.'],
+['Team drive','A file went to the wrong group','You shared a practice schedule and then noticed that the file also contains private phone numbers.',['Delete your chat message and assume access ended.','Wait to see whether anyone notices.','Restrict file access and notify your teacher privately.'],2,'A deleted message may leave sharing permissions intact. Limit access quickly and tell a responsible adult what happened without repeating the details.']
+]
+const el=id=>document.getElementById(id)
+let picks=[]
+const score=()=>picks.filter((v,i)=>v===cards[i][4]).length
+function progress(){
+ el('points').textContent=score()+' / '+cards.length+' correct'
+ el('track').replaceChildren(...cards.map((c,i)=>{const seg=document.createElement('span')
+ seg.className=i<picks.length?(picks[i]===c[4]?'right':'wrong'):i===picks.length?'active':''
+ return seg}))
+}
+function render(focus=true){
+ const i=picks.length, q=cards[i], letter=el('letter'), answers=el('answers')
+ progress()
+ el('feedback').textContent=''
+ el('position').textContent=q?'MESSAGE 0'+(i+1)+' / 06':'SESSION REVIEW'
+ el('next').hidden=!!q
+ answers.hidden=!q
+ if(q){
+ letter.className=''
+ letter.innerHTML='<small>'+q[0].toUpperCase()+'</small><h2 tabindex="-1">'+q[1]+'</h2><p>'+q[2]+'</p>'
+ answers.innerHTML='<h3>What would you do?</h3>'
+ q[3].forEach((choice,n)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>'+('ABC'[n])+'</span>'+choice
+ b.onclick=()=>{
+ if(i!==picks.length)return
+ picks.push(n)
+ const correct=n===q[4]
+ answers.querySelectorAll('button').forEach((btn,k)=>{btn.disabled=true;btn.className=k===q[4]?'hit':k===n?'miss':''})
+ el('feedback').innerHTML='<p><strong>'+(correct?'Good call.':'Safer choice — '+q[3][q[4]])+'</strong> '+q[5]+'</p>'
+ progress()
+ el('next').textContent=picks.length===cards.length?'Review my choices →':'Next message →'
+ el('next').hidden=false
+ el('next').focus()
+ }
+ answers.append(b)
+ })
+ }else{
+ letter.innerHTML='<small>YOUR RESULTS</small><h2 tabindex="-1">'+score()+' out of '+cards.length+' safe choices</h2><p>Open a message to review your decision.</p><ol>'+cards.map((c,k)=>'<li><details><summary>'+(picks[k]===c[4]?'Correct':'Review')+' · '+c[1]+'</summary><p>Your pick — '+c[3][picks[k]]+'</p><b>Safe choice — '+c[3][c[4]]+'</b><br>'+c[5]+'</details></li>').join('')+'</ol>'
+ el('next').textContent='Practice again ↻'
+ }
+ if(focus)letter.querySelector('h2').focus()
+}
+function reset(){picks=[];render()}
+el('next').onclick=()=>el('answers').hidden?reset():render()
+el('reset').onclick=reset
+render(false)
+</script></body></html>
